@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="40" x2="1820" y2="1040" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F5F1E8"/>
+      <stop offset="1" stop-color="#ECE6DA"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="86" y1="54" x2="1834" y2="214" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#112F37"/>
+      <stop offset="1" stop-color="#1E5058"/>
+    </linearGradient>
+    <linearGradient id="cardLight" x1="0" y1="0" x2="0" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FBF8F2"/>
+    </linearGradient>
+    <linearGradient id="cardMint" x1="0" y1="0" x2="0" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F5FFFB"/>
+      <stop offset="1" stop-color="#E7F6F0"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="350" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1A8A73"/>
+      <stop offset="1" stop-color="#2AB39D"/>
+    </linearGradient>
+    <marker id="arrowDark" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto">
+      <path d="M0 0L14 7L0 14V0Z" fill="#173A44"/>
+    </marker>
+    <marker id="arrowMint" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto">
+      <path d="M0 0L14 7L0 14V0Z" fill="#1A8A73"/>
+    </marker>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <circle cx="1680" cy="170" r="260" fill="#D8EAE4"/>
+  <circle cx="240" cy="930" r="250" fill="#E5D8C5"/>
+  <circle cx="1020" cy="1010" r="220" fill="#D9EEE8"/>
+
+  <rect x="54" y="42" width="1812" height="986" rx="36" fill="#FBF8F2"/>
+  <rect x="54" y="42" width="1812" height="176" rx="36" fill="url(#hero)"/>
+  <text x="112" y="112" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="34" font-weight="700" fill="#E6F0ED">Fused Add RMSNorm</text>
+  <text x="112" y="160" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="56" font-weight="800" fill="#FFFFFF">算子优化极简总结</text>
+
+  <rect x="1460" y="78" width="300" height="80" rx="22" fill="#F4C95D"/>
+  <text x="1610" y="114" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="800" fill="#173A44">目标 Case</text>
+  <text x="1610" y="144" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#173A44">(256, 1024), fp16</text>
+
+  <text x="110" y="286" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#173A44">计算主路径</text>
+  <text x="110" y="316" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="500" fill="#62757A">一个 fused kernel 完成 add、RMSNorm 和双回写。</text>
+
+  <rect x="110" y="346" width="1120" height="330" rx="34" fill="url(#cardLight)" stroke="#E5DED0" stroke-width="1.5"/>
+
+  <rect x="154" y="430" width="190" height="112" rx="28" fill="#FFFFFF" stroke="#E2DED3"/>
+  <text x="249" y="470" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="28" font-weight="800" fill="#173A44">输入</text>
+  <text x="249" y="504" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="600" fill="#74868A">x + residual</text>
+
+  <rect x="430" y="406" width="220" height="160" rx="32" fill="#FFFFFF" stroke="#E2DED3"/>
+  <text x="540" y="454" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="28" font-weight="800" fill="#173A44">残差相加</text>
+  <text x="540" y="492" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="600" fill="#74868A">summed = x + residual</text>
+
+  <rect x="736" y="394" width="244" height="184" rx="32" fill="#FFFFFF" stroke="#E2DED3"/>
+  <text x="858" y="444" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="28" font-weight="800" fill="#173A44">RMSNorm</text>
+  <text x="858" y="480" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="600" fill="#74868A">fp32 reduction</text>
+  <text x="858" y="508" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="600" fill="#74868A">mean / rsqrt / scale</text>
+  <rect x="792" y="530" width="132" height="30" rx="15" fill="#173A44"/>
+  <text x="858" y="551" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">保留精度</text>
+
+  <rect x="1068" y="406" width="118" height="160" rx="32" fill="url(#accent)"/>
+  <text x="1127" y="454" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="42" font-weight="900" fill="#FFFFFF">8</text>
+  <text x="1127" y="492" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">rows /</text>
+  <text x="1127" y="520" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">program</text>
+
+  <line x1="344" y1="486" x2="430" y2="486" stroke="#173A44" stroke-width="6" marker-end="url(#arrowDark)"/>
+  <line x1="650" y1="486" x2="736" y2="486" stroke="#173A44" stroke-width="6" marker-end="url(#arrowDark)"/>
+  <line x1="980" y1="486" x2="1068" y2="486" stroke="#173A44" stroke-width="6" marker-end="url(#arrowMint)"/>
+
+  <rect x="220" y="592" width="900" height="54" rx="27" fill="#E8F5F0"/>
+  <text x="670" y="626" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="700" fill="#1A6F60">同一份 weight 复用到多行，weight 访存从“逐行重复”变成“多行摊销”。</text>
+
+  <text x="1274" y="286" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#173A44">关键结果</text>
+  <text x="1274" y="316" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="500" fill="#62757A">正式汇报只保留最值得看的三组数字。</text>
+
+  <rect x="1274" y="346" width="536" height="330" rx="34" fill="url(#cardMint)" stroke="#BEE0D6" stroke-width="1.5"/>
+
+  <rect x="1312" y="386" width="460" height="78" rx="24" fill="#FFFFFF"/>
+  <text x="1348" y="418" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#51656B">端到端耗时</text>
+  <text x="1348" y="452" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="34" font-weight="900" fill="#173A44">102.61 → 5.32 us</text>
+
+  <rect x="1312" y="484" width="220" height="148" rx="28" fill="#FFFFFF"/>
+  <text x="1350" y="526" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#51656B">加速比</text>
+  <text x="1350" y="586" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="52" font-weight="900" fill="#1A8A73">19.28x</text>
+
+  <rect x="1552" y="484" width="220" height="148" rx="28" fill="#FFFFFF"/>
+  <text x="1590" y="526" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#51656B">Program 数</text>
+  <text x="1590" y="586" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="44" font-weight="900" fill="#173A44">256 → 32</text>
+
+  <rect x="1312" y="650" width="460" height="94" rx="28" fill="#173A44"/>
+  <text x="1542" y="689" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#C8EAE3">核内利用率</text>
+  <text x="1542" y="725" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="28" font-weight="900" fill="#FFFFFF">Vector 10.22% → 31.92%</text>
+
+  <text x="110" y="764" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#173A44">汇报结论</text>
+  <text x="110" y="794" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="500" fill="#62757A">一句话总结：更少的外存往返、更高的 program 工作密度、精度不退化。</text>
+
+  <rect x="110" y="824" width="1700" height="148" rx="32" fill="#FFFFFF" stroke="#E5DED0" stroke-width="1.5"/>
+
+  <circle cx="214" cy="898" r="28" fill="#173A44"/>
+  <text x="214" y="907" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="900" fill="#FFFFFF">1</text>
+  <text x="264" y="884" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="800" fill="#173A44">融合计算链</text>
+  <text x="264" y="916" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="600" fill="#65777C">add + RMSNorm + writeback 保持在一个 kernel 内</text>
+
+  <circle cx="786" cy="898" r="28" fill="#1A8A73"/>
+  <text x="786" y="907" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="900" fill="#FFFFFF">2</text>
+  <text x="836" y="884" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="800" fill="#173A44">weight 多行复用</text>
+  <text x="836" y="916" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="600" fill="#65777C">热点 case 下同一份 weight 同时服务 8 行</text>
+
+  <circle cx="1370" cy="898" r="28" fill="#F4C95D"/>
+  <text x="1370" y="907" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="900" fill="#173A44">3</text>
+  <text x="1420" y="884" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="800" fill="#173A44">性能提升不靠降精度</text>
+  <text x="1420" y="916" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="600" fill="#65777C">保留 fp32 reduction，同时延迟从 102.61 us 降到 5.32 us</text>
+
+  <text x="110" y="1008" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="500" fill="#6A7B80">测试口径：shape=(256,1024), dtype=float16, warmup=5, active=20, hardware=Ascend 910B1。数据来自 result.csv 与 performance_eval.md。</text>
+</svg>

@@ -1,0 +1,163 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F6F1E7"/>
+      <stop offset="1" stop-color="#ECE6DA"/>
+    </linearGradient>
+    <linearGradient id="header" x1="90" y1="54" x2="1810" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#163C46"/>
+      <stop offset="1" stop-color="#255A63"/>
+    </linearGradient>
+    <linearGradient id="leftPanel" x1="110" y1="330" x2="900" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF7F2"/>
+      <stop offset="1" stop-color="#FAE7DE"/>
+    </linearGradient>
+    <linearGradient id="rightPanel" x1="1015" y1="330" x2="1810" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F2FCF8"/>
+      <stop offset="1" stop-color="#DDF2EB"/>
+    </linearGradient>
+    <marker id="arrowRed" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto">
+      <path d="M0 0L14 7L0 14V0Z" fill="#C65B3E"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto">
+      <path d="M0 0L14 7L0 14V0Z" fill="#17846E"/>
+    </marker>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <circle cx="1710" cy="150" r="260" fill="#DDECE8"/>
+  <circle cx="220" cy="920" r="250" fill="#E8DAC8"/>
+  <circle cx="980" cy="1020" r="200" fill="#DAEEE8"/>
+
+  <rect x="54" y="42" width="1812" height="986" rx="34" fill="#FBF8F2"/>
+
+  <rect x="54" y="42" width="1812" height="170" rx="34" fill="url(#header)"/>
+  <rect x="54" y="162" width="1812" height="50" fill="#1E4E58"/>
+  <text x="118" y="116" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="46" font-weight="700" fill="#F8F4EC">Fused Add RMSNorm: Compute Path + Optimization</text>
+  <text x="118" y="162" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="500" fill="#DDEAE6">One slide: what the operator computes, how memory moves, where optimization happens, and what improves</text>
+
+  <rect x="1442" y="74" width="334" height="86" rx="22" fill="#F4C95D"/>
+  <text x="1609" y="110" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="22" font-weight="800" fill="#173B45">目标 case</text>
+  <text x="1609" y="144" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="700" fill="#173B45">(256, 1024), float16, Ascend 910B1</text>
+
+  <text x="110" y="282" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="28" font-weight="700" fill="#163C46">1. Compute Flow and Memory Path</text>
+  <text x="110" y="316" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="500" fill="#66797F">Left: split execution in the baseline. Right: add, RMSNorm, and dual writeback fused into one Triton kernel.</text>
+
+  <rect x="110" y="338" width="790" height="432" rx="30" fill="url(#leftPanel)" stroke="#E6B49F" stroke-width="2"/>
+  <rect x="1015" y="338" width="795" height="432" rx="30" fill="url(#rightPanel)" stroke="#AED8CC" stroke-width="2"/>
+
+  <rect x="134" y="362" width="210" height="42" rx="21" fill="#C65B3E"/>
+  <text x="239" y="390" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">Baseline: torch</text>
+  <text x="140" y="434" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="700" fill="#173B45">Split execution</text>
+  <text x="140" y="466" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="500" fill="#556970">Intermediate tensors are written back to GM between stages and loaded again later.</text>
+
+  <rect x="148" y="518" width="150" height="66" rx="20" fill="#FFFFFF" stroke="#E7C8BC" stroke-width="1.5"/>
+  <text x="223" y="547" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#183C46">Input</text>
+  <text x="223" y="572" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="500" fill="#617379">input / residual</text>
+
+  <rect x="360" y="498" width="160" height="88" rx="22" fill="#FFFFFF" stroke="#E7C8BC" stroke-width="1.5"/>
+  <text x="440" y="535" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#183C46">Kernel A</text>
+  <text x="440" y="563" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="500" fill="#617379">Add</text>
+
+  <rect x="578" y="498" width="160" height="88" rx="22" fill="#FFF1EB" stroke="#E7C8BC" stroke-width="1.5"/>
+  <text x="658" y="535" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#183C46">GM</text>
+  <text x="658" y="563" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="500" fill="#617379">intermediate</text>
+
+  <rect x="360" y="624" width="160" height="88" rx="22" fill="#FFFFFF" stroke="#E7C8BC" stroke-width="1.5"/>
+  <text x="440" y="661" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#183C46">Kernel B</text>
+  <text x="440" y="689" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="500" fill="#617379">square / mean / rsqrt</text>
+
+  <rect x="578" y="624" width="160" height="88" rx="22" fill="#FFF1EB" stroke="#E7C8BC" stroke-width="1.5"/>
+  <text x="658" y="661" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#183C46">GM</text>
+  <text x="658" y="689" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="500" fill="#617379">temp / inv_rms</text>
+
+  <rect x="148" y="646" width="150" height="66" rx="20" fill="#FFFFFF" stroke="#E7C8BC" stroke-width="1.5"/>
+  <text x="223" y="675" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#183C46">weight</text>
+  <text x="223" y="700" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="500" fill="#617379">reused later</text>
+
+  <rect x="360" y="740" width="160" height="88" rx="22" fill="#FFFFFF" stroke="#E7C8BC" stroke-width="1.5"/>
+  <text x="440" y="777" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#183C46">Kernel C</text>
+  <text x="440" y="805" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="500" fill="#617379">乘 weight / 写 output</text>
+
+  <rect x="578" y="740" width="160" height="88" rx="22" fill="#FFFFFF" stroke="#E7C8BC" stroke-width="1.5"/>
+  <text x="658" y="777" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="22" font-weight="700" fill="#183C46">Output</text>
+  <text x="658" y="805" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="500" fill="#617379">final input</text>
+
+  <line x1="298" y1="551" x2="360" y2="542" stroke="#C65B3E" stroke-width="5" marker-end="url(#arrowRed)"/>
+  <line x1="520" y1="542" x2="578" y2="542" stroke="#C65B3E" stroke-width="5" marker-end="url(#arrowRed)"/>
+  <line x1="658" y1="586" x2="658" y2="624" stroke="#C65B3E" stroke-width="5" marker-end="url(#arrowRed)"/>
+  <line x1="578" y1="666" x2="520" y2="666" stroke="#C65B3E" stroke-width="5" marker-end="url(#arrowRed)"/>
+  <line x1="298" y1="676" x2="360" y2="666" stroke="#C65B3E" stroke-width="5" marker-end="url(#arrowRed)"/>
+  <line x1="440" y1="712" x2="440" y2="740" stroke="#C65B3E" stroke-width="5" marker-end="url(#arrowRed)"/>
+  <line x1="520" y1="784" x2="578" y2="784" stroke="#C65B3E" stroke-width="5" marker-end="url(#arrowRed)"/>
+
+  <rect x="144" y="724" width="176" height="98" rx="22" fill="#FFE4DA" stroke="#EDB29D" stroke-width="1.5"/>
+  <text x="166" y="756" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="800" fill="#9A432F">Pain points</text>
+  <text x="166" y="784" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="500" fill="#7A5A52">• many kernel launches</text>
+  <text x="166" y="808" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="500" fill="#7A5A52">• repeated GM round-trips</text>
+
+  <rect x="1038" y="362" width="220" height="42" rx="21" fill="#17846E"/>
+  <text x="1148" y="390" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">Current: Triton</text>
+  <text x="1042" y="434" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="700" fill="#173B45">Fused execution</text>
+  <text x="1042" y="466" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="500" fill="#556970">Add, RMSNorm, and dual writeback run inside one kernel, so fewer intermediate values spill to GM.</text>
+
+  <rect x="1058" y="520" width="154" height="70" rx="20" fill="#FFFFFF" stroke="#B9E0D5" stroke-width="1.5"/>
+  <text x="1135" y="550" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#183C46">Inputs</text>
+  <text x="1135" y="575" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="500" fill="#617379">x / residual / weight</text>
+
+  <rect x="1270" y="472" width="404" height="238" rx="28" fill="#FFFFFF" stroke="#B9E0D5" stroke-width="1.8"/>
+  <text x="1300" y="514" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="800" fill="#0F5A4C">Single Fused Triton Kernel</text>
+  <text x="1300" y="555" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="500" fill="#435960">1. load x / residual and cast to fp32</text>
+  <text x="1300" y="587" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="500" fill="#435960">2. summed = x + residual</text>
+  <text x="1300" y="619" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="500" fill="#435960">3. square_sum / mean / rsqrt</text>
+  <text x="1300" y="651" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="500" fill="#435960">4. output = summed * inv_rms * weight</text>
+  <text x="1300" y="683" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="500" fill="#435960">5. residual ← summed, input ← output</text>
+
+  <rect x="1294" y="724" width="180" height="70" rx="20" fill="#FFFFFF" stroke="#B9E0D5" stroke-width="1.5"/>
+  <text x="1384" y="754" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#183C46">residual</text>
+  <text x="1384" y="779" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="500" fill="#617379">updated in place</text>
+
+  <rect x="1500" y="724" width="180" height="70" rx="20" fill="#FFFFFF" stroke="#B9E0D5" stroke-width="1.5"/>
+  <text x="1590" y="754" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="700" fill="#183C46">input</text>
+  <text x="1590" y="779" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="500" fill="#617379">normalized output</text>
+
+  <line x1="1212" y1="555" x2="1270" y2="555" stroke="#17846E" stroke-width="5" marker-end="url(#arrowGreen)"/>
+  <line x1="1446" y1="710" x2="1396" y2="724" stroke="#17846E" stroke-width="5" marker-end="url(#arrowGreen)"/>
+  <line x1="1498" y1="710" x2="1570" y2="724" stroke="#17846E" stroke-width="5" marker-end="url(#arrowGreen)"/>
+
+  <rect x="1696" y="490" width="88" height="172" rx="30" fill="#17846E"/>
+  <text x="1740" y="536" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="34" font-weight="800" fill="#FFFFFF">8</text>
+  <text x="1740" y="574" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">rows /</text>
+  <text x="1740" y="603" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">program</text>
+  <text x="1740" y="641" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="600" fill="#DDF7F0">hot case</text>
+
+  <rect x="1040" y="628" width="194" height="104" rx="22" fill="#D7F0E8" stroke="#B5DDD1" stroke-width="1.5"/>
+  <text x="1062" y="660" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="800" fill="#0F5A4C">Memory wins</text>
+  <text x="1062" y="688" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="500" fill="#436058">• more intermediate values stay inside the kernel</text>
+  <text x="1062" y="712" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="500" fill="#436058">• one weight load serves multiple rows</text>
+
+  <text x="110" y="834" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="28" font-weight="700" fill="#163C46">2. Core Optimizations and Measured Gains</text>
+  <text x="110" y="868" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="17" font-weight="500" fill="#66797F">Explain the speedup through three lenses: fusion, scheduling, and utilization.</text>
+
+  <rect x="110" y="786" width="392" height="160" rx="28" fill="#FFFDFC" stroke="#E7DDCF" stroke-width="1.5"/>
+  <text x="142" y="828" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#46595F">End-to-end latency</text>
+  <text x="142" y="888" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="42" font-weight="800" fill="#163C46">102.61 → 5.32 us</text>
+  <text x="142" y="922" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="500" fill="#67797E">torch baseline versus current optimized version</text>
+
+  <rect x="528" y="786" width="392" height="160" rx="28" fill="#F6FFFB" stroke="#B5DDD1" stroke-width="1.5"/>
+  <text x="560" y="828" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#46595F">Overall speedup</text>
+  <text x="560" y="888" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="46" font-weight="800" fill="#0F5A4C">19.28x</text>
+  <text x="560" y="922" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="500" fill="#67797E">94.81% lower latency than the torch baseline</text>
+
+  <rect x="946" y="786" width="392" height="160" rx="28" fill="#FFFDFC" stroke="#E7DDCF" stroke-width="1.5"/>
+  <text x="978" y="828" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#46595F">Program count</text>
+  <text x="978" y="888" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="42" font-weight="800" fill="#163C46">256 → 32</text>
+  <text x="978" y="922" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="500" fill="#67797E">for the hot case: 1 row/program → 8 rows/program</text>
+
+  <rect x="1364" y="786" width="446" height="160" rx="28" fill="#F6FFFB" stroke="#B5DDD1" stroke-width="1.5"/>
+  <text x="1396" y="828" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#46595F">Kernel utilization</text>
+  <text x="1396" y="888" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="38" font-weight="800" fill="#0F5A4C">10.22% → 31.92%</text>
+  <text x="1396" y="922" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="500" fill="#67797E">Vector utilization rises sharply while GM→UB / UB→GM bandwidth also improves</text>
+
+  <text x="110" y="1008" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="500" fill="#6B7B80">Measurement setup: shape=(256,1024), dtype=float16, warmup=5, active=20, hardware=Ascend 910B1. Data from result.csv and performance_eval.md.</text>
+</svg>

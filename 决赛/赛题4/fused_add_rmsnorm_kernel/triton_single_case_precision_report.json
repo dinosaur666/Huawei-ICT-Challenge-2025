@@ -1,0 +1,33 @@
+{
+  "case_id": 0,
+  "description": "user specified single case",
+  "shape": [
+    256,
+    1024
+  ],
+  "dtype": "float16",
+  "eps": 1e-06,
+  "threshold": 0.0009765625,
+  "mare_limit": 0.009765625,
+  "passed": true,
+  "x_metrics": {
+    "max_abs_err": 0.001953125,
+    "mean_abs_err": 2.4332621251232922e-08,
+    "MARE": 0.0009337065857835114,
+    "MERE": 2.993749959045999e-08,
+    "cosine_sim": 1.000012993812561
+  },
+  "residual_metrics": {
+    "max_abs_err": 0.0,
+    "mean_abs_err": 0.0,
+    "MARE": 0.0,
+    "MERE": 0.0,
+    "cosine_sim": 0.9999960660934448
+  },
+  "aggregate": {
+    "MERE": 2.993749959045999e-08,
+    "MARE": 0.0009337065857835114,
+    "max_abs_err": 0.001953125,
+    "mean_abs_err": 2.4332621251232922e-08
+  }
+}

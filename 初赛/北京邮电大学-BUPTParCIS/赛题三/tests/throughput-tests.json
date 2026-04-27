@@ -1,0 +1,78 @@
+[
+  {
+    "test_name": "throughput_S1_BS1_In3.5k",
+    "parameters": {
+      "model": "/home/chenjunjie/inference-speedup/models/Meta-Llama-3.1-8B",
+      "tensor_parallel_size": 8,
+      "backend": "vllm",
+      "input_len": 3500,
+      "output_len": 1500,
+      "num_prompts": 1,
+      "gpu_memory_utilization": 0.9,
+      "trust_remote_code": "",
+      "max_model_len": 8192,
+      "override-generation-config.temperature": 0.8,
+      "override-generation-config.top_k": 50,
+      "override-generation-config.top_p": 0.9,
+      "override-generation-config.min_p": 0.01,
+      "override-generation-config.ignore_eos": true
+    }
+  },
+  {
+    "test_name": "throughput_S2_BS20_In3.5k",
+    "parameters": {
+      "model": "/home/chenjunjie/inference-speedup/models/Meta-Llama-3.1-8B",
+      "tensor_parallel_size": 8,
+      "backend": "vllm",
+      "input_len": 3500,
+      "output_len": 1500,
+      "num_prompts": 20,
+      "gpu_memory_utilization": 0.9,
+      "trust_remote_code": "",
+      "max_model_len": 8192,
+      "override-generation-config.temperature": 0.8,
+      "override-generation-config.top_k": 50,
+      "override-generation-config.top_p": 0.9,
+      "override-generation-config.min_p": 0.01,
+      "override-generation-config.ignore_eos": true
+    }
+  },
+  {
+    "test_name": "throughput_S3_BS128_In3.5k",
+    "parameters": {
+      "model": "/home/chenjunjie/inference-speedup/models/Meta-Llama-3.1-8B",
+      "tensor_parallel_size": 8,
+      "backend": "vllm",
+      "input_len": 3500,
+      "output_len": 1500,
+      "num_prompts": 128,
+      "gpu_memory_utilization": 0.9,
+      "trust_remote_code": "",
+      "max_model_len": 8192,
+      "override-generation-config.temperature": 0.8,
+      "override-generation-config.top_k": 50,
+      "override-generation-config.top_p": 0.9,
+      "override-generation-config.min_p": 0.01,
+      "override-generation-config.ignore_eos": true
+    }
+  },
+  {
+    "test_name": "throughput_S4_BS4_In64k",
+    "parameters": {
+      "model": "/home/chenjunjie/inference-speedup/models/Meta-Llama-3.1-8B",
+      "tensor_parallel_size": 8,
+      "backend": "vllm",
+      "input_len": 64000,
+      "output_len": 1500,
+      "num_prompts": 4,
+      "gpu_memory_utilization": 0.9,
+      "trust_remote_code": "",
+      "max_model_len": 70000,
+      "override-generation-config.temperature": 0.8,
+      "override-generation-config.top_k": 50,
+      "override-generation-config.top_p": 0.9,
+      "override-generation-config.min_p": 0.01,
+      "override-generation-config.ignore_eos": true
+    }
+  }
+]

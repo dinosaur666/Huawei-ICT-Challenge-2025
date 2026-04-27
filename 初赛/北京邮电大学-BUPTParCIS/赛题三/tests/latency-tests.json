@@ -1,0 +1,79 @@
+[
+  {
+    "test_name": "latency_S1_BS1",
+    "parameters": {
+      "model": "/home/chenjunjie/inference-speedup/models/Meta-Llama-3.1-8B",
+      "tensor_parallel_size": 8,
+      "input_len": 3500,
+      "output_len": 1500,
+      "batch_size": 1,
+      "num_iters_warmup": 0,
+      "num_iters": 1,
+      "trust_remote_code": "",
+      "max_model_len": 8192,
+      "generation_config": "vllm",
+      "override-generation-config.temperature": 0.8,
+      "override-generation-config.top_k": 50,
+      "override-generation-config.top_p": 0.9,
+      "override-generation-config.min_p": 0.01,
+      "override-generation-config.ignore_eos": true
+    }
+  },
+  {
+    "test_name": "latency_S2_BS20",
+    "parameters": {
+      "model": "/home/chenjunjie/inference-speedup/models/Meta-Llama-3.1-8B",
+      "tensor_parallel_size": 8,
+      "input_len": 3500,
+      "output_len": 1500,
+      "batch_size": 20,
+      "num_iters_warmup": 0,
+      "num_iters": 1,
+      "trust_remote_code": "",
+      "max_model_len": 8192,
+      "override-generation-config.temperature": 0.8,
+      "override-generation-config.top_k": 50,
+      "override-generation-config.top_p": 0.9,
+      "override-generation-config.min_p": 0.01,
+      "override-generation-config.ignore_eos": true
+    }
+  },
+  {
+    "test_name": "latency_S3_BS128",
+    "parameters": {
+      "model": "/home/chenjunjie/inference-speedup/models/Meta-Llama-3.1-8B",
+      "tensor_parallel_size": 8,
+      "input_len": 3500,
+      "output_len": 1500,
+      "batch_size": 128,
+      "num_iters_warmup": 0,
+      "num_iters": 1,
+      "trust_remote_code": "",
+      "max_model_len": 8192,
+      "override-generation-config.temperature": 0.8,
+      "override-generation-config.top_k": 50,
+      "override-generation-config.top_p": 0.9,
+      "override-generation-config.min_p": 0.01,
+      "override-generation-config.ignore_eos": true
+    }
+  },
+  {
+    "test_name": "latency_S4_BS4",
+    "parameters": {
+      "model": "/home/chenjunjie/inference-speedup/models/Meta-Llama-3.1-8B",
+      "tensor_parallel_size": 8,
+      "input_len": 64000,
+      "output_len": 1500,
+      "batch_size": 4,
+      "num_iters_warmup": 0,
+      "num_iters": 1,
+      "trust_remote_code": "",
+      "max_model_len": 70000,
+      "override-generation-config.temperature": 0.8,
+      "override-generation-config.top_k": 50,
+      "override-generation-config.top_p": 0.9,
+      "override-generation-config.min_p": 0.01,
+      "override-generation-config.ignore_eos": true
+    }
+  }
+]

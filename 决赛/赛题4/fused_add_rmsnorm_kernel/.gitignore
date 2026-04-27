@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+msprof_*/
+OPPROF_*/
+
+# Local agent/tooling state
+.omx/
+
+# Scratch build outputs
+tmp/
+
+# Office temporary lock files
+.~*.pptx
+~$*.pptx

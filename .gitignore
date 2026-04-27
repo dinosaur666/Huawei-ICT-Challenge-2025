@@ -1,0 +1,25 @@
+# Build artifacts
+*.o
+*.so
+*.so.*
+*.a
+*.out
+
+# Build directories
+build/
+bin/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo

@@ -1,0 +1,122 @@
+[
+  {
+    "test_name": "serving_S1_BS1_In3.5k",
+    "qps_list": [
+      "inf"
+    ],
+    "server_parameters": {
+      "model": "/home/chenjunjie/inference-speedup/models/Meta-Llama-3.1-8B",
+      "tensor_parallel_size": 8,
+      "disable_log_stats": "",
+      "disable_log_requests": "",
+      "trust_remote_code": "",
+      "max_model_len": 8192,
+      "gpu_memory_utilization": 0.9,
+      "swap_space": 16
+    },
+    "client_parameters": {
+      "model": "/home/chenjunjie/inference-speedup/models/Meta-Llama-3.1-8B",
+      "backend": "vllm",
+      "dataset_name": "random",
+      "random-input-len": 3500,
+      "random-output-len": 1500,
+      "num_prompts": 1,
+      "temperature": 0.8,
+      "top_k": 50,
+      "top_p": 0.9,
+      "min_p": 0.01,
+      "ignore_eos": "",
+      "request-rate": "inf"
+    }
+  },
+  {
+    "test_name": "serving_S2_BS20_In3.5k",
+    "qps_list": [
+      "inf"
+    ],
+    "server_parameters": {
+      "model": "/home/chenjunjie/inference-speedup/models/Meta-Llama-3.1-8B",
+      "tensor_parallel_size": 8,
+      "disable_log_stats": "",
+      "disable_log_requests": "",
+      "trust_remote_code": "",
+      "max_model_len": 8192,
+      "gpu_memory_utilization": 0.9,
+      "temperature": 0.8,
+      "top_k": 50,
+      "top_p": 0.9,
+      "min_p": 0.01,
+      "ignore_eos": "",
+      "swap_space": 16
+    },
+    "client_parameters": {
+      "model": "/home/chenjunjie/inference-speedup/models/Meta-Llama-3.1-8B",
+      "backend": "vllm",
+      "dataset_name": "random",
+      "random-input-len": 3500,
+      "random-output-len": 1500,
+      "num_prompts": 20,
+      "request-rate": "inf"
+    }
+  },
+  {
+    "test_name": "serving_S3_BS128_In3.5k",
+    "qps_list": [
+      "inf"
+    ],
+    "server_parameters": {
+      "model": "/home/chenjunjie/inference-speedup/models/Meta-Llama-3.1-8B",
+      "tensor_parallel_size": 8,
+      "disable_log_stats": "",
+      "disable_log_requests": "",
+      "trust_remote_code": "",
+      "max_model_len": 8192,
+      "gpu_memory_utilization": 0.9,
+      "temperature": 0.8,
+      "top_k": 50,
+      "top_p": 0.9,
+      "min_p": 0.01,
+      "ignore_eos": "",
+      "swap_space": 16
+    },
+    "client_parameters": {
+      "model": "/home/chenjunjie/inference-speedup/models/Meta-Llama-3.1-8B",
+      "backend": "vllm",
+      "dataset_name": "random",
+      "random-input-len": 3500,
+      "random-output-len": 1500,
+      "num_prompts": 128,
+      "request-rate": "inf"
+    }
+  },
+
+    {
+    "test_name": "serving_S4_BS4_In64k",
+    "qps_list": [
+      "inf"
+    ],
+    "server_parameters": {
+      "model": "/home/chenjunjie/inference-speedup/models/Meta-Llama-3.1-8B",
+      "tensor_parallel_size": 8,
+      "disable_log_stats": "",
+      "disable_log_requests": "",
+      "trust_remote_code": "",
+      "max_model_len": 70000,
+      "swap_space": 16
+    },
+    "client_parameters": {
+      "model": "/home/chenjunjie/inference-speedup/models/Meta-Llama-3.1-8B",
+      "backend": "vllm",
+      "dataset_name": "random",
+      "random-input-len": 64000,
+      "random-output-len": 1500,
+      "num_prompts": 4,
+      "temperature": 0.8,
+      "top_k": 50,
+      "top_p": 0.9,
+      "min_p": 0.01,
+      "ignore_eos": "",
+      "request-rate": "inf"
+    }
+  }
+]
