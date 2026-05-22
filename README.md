@@ -1,4 +1,4 @@
-# ICT-Huawei-Challenge-2025 | BUPTParCIS
+# Huawei-ICT-Challenge-2025 | BUPTParCIS
 
 ![Platform](https://img.shields.io/badge/platform-Kunpeng%20920%20%2B%20Ascend%20NPU-blue)
 ![Competition](https://img.shields.io/badge/ICT-华为ICT大赛%202025-orange)
